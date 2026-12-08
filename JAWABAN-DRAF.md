@@ -156,20 +156,22 @@ tidak ada), dan DELETE /item/{id} (204; 404 bila item tidak ada).
 
 ### 4.3 Website UTS memakai fetch ke API, tidak lagi localStorage
 
-Tautan commit: https://github.com/afnImadurrosyad/praktikum-12-paw/commit/a769b58a32c2c856df6ec93da736df6bfd1f4db7
+Tautan commit: https://github.com/afnImadurrosyad/praktikum-12-paw/commit/571355da4e08c431df68e8b9d720b1a0774344cd
 
-Draf: Halaman `web/index.html` mengambil data dengan
-`fetch("http://localhost:8001/item")` dan menampilkan 10 kartu destinasi.
-Formulir tambah mengirim POST ke API; saat saya mengisi Pantai Klara,
-muncul pesan "Berhasil menambah Pantai Klara." dan jumlah kartu menjadi 11.
-Data tidak lagi disimpan di localStorage.
+Draf: Saya menyambungkan kode web UTS asli (web-uts/, React + Vite dari
+repo uts-paw) ke API Bagian 4. KoleksiProvider sekarang memuat data dengan
+fetch ke GET /item dan GET /kategori, formulir tambah mengirim POST ke API,
+dan hapus mengirim DELETE. Saat saya mengisi Pantai Klara lewat formulir,
+jumlah kartu menjadi 11; sesudah item uji dihapus, kembali 10. Data tidak
+lagi disimpan di localStorage atau koleksi.json.
 
 ### 4.4 Kumpulkan NIM_TUGAS3_PEMWEB.pdf: tautan repo, diagram tabel, tangkapan /docs, bukti data setelah restart
 
-Tautan commit (PDF dan tangkapan layar): https://github.com/afnImadurrosyad/praktikum-12-paw/commit/a5554639d0fc6e41bd85d06d15a831118c16990c
+Tautan commit (PDF dan tangkapan layar): https://github.com/afnImadurrosyad/praktikum-12-paw/commit/b032b566f30b0fbff2c64b4cc46a0ecd5555d479
 
 Draf: PDF `124140125_TUGAS3_PEMWEB.pdf` (3 halaman) berisi tautan repo,
-diagram tabel kategori dan item, tangkapan /docs API Wisata Lampung, dan
+diagram tabel kategori dan item, tangkapan /docs API Wisata Lampung,
+tangkapan halaman web UTS asli yang tersambung ke API, dan
 bukti restart: saya menambah Pantai Klara (POST 201, id 13), mematikan
 server, memeriksa di psql saat server mati (11 item, Pantai Klara masih
 ada), menyalakan server lagi, dan `GET /item` tetap menampilkan 11 item
