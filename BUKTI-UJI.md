@@ -218,21 +218,43 @@ GET /openapi.json                  -> title "API Wisata Lampung",
   paths: /, /item, /item/{item_id}, /kategori
 ```
 
-Halaman web (soal 4.3) — `web/index.html` disajikan di port 3001, diuji
-dengan browser (Playwright + Chromium):
+Halaman web (soal 4.3) — kode UTS asli di `bagian4/web-uts/` (React + Vite
+dari repo `afnImadurrosyad/uts-paw`), dijalankan dengan Vite dev server di
+port 3001 dan diuji dengan browser (Playwright + Chromium).
+
+Yang diubah dari kode UTS asli (halaman, komponen, gaya, dan rute tidak
+diubah):
+- `src/context/KoleksiProvider.jsx` ditulis ulang: memuat `GET /kategori`
+  dan `GET /item` dari API, `tambah` lewat POST /item, `hapus` lewat
+  DELETE /item/{id}; `harga_tiket`/`jam_buka` dipetakan ke
+  `hargaTiket`/`jamBuka`, `kategori` berupa nama.
+- `src/pages/Tambah.jsx`: pilihan kategori diambil dari daftar kategori
+  API (sebelumnya 5 pilihan tetap); simpan menunggu POST selesai sebelum
+  pindah halaman; harga tiket divalidasi sebagai angka.
+- `src/pages/Detail.jsx`: hapus menunggu DELETE selesai sebelum pindah
+  halaman.
+- Dihapus: `src/hooks/useLocalStorage.js` dan `public/data/koleksi.json`
+  (tidak lagi dipakai).
+
+Hasil uji browser (9 Des 2026):
 
 ```
+Beranda: Ada 10 tugas dalam 10 kategori.
 Kartu awal: 10
 Judul: ['Pulau Pahawang', 'Taman Nasional Way Kambas', 'Gunung Anak Krakatau',
   'Teluk Kiluan', 'Pantai Mutun', 'Menara Siger', 'Danau Ranau',
   'Pantai Tanjung Setia', 'Air Terjun Way Lalaan',
   'Taman Nasional Bukit Barisan Selatan']
-Pesan: Berhasil menambah Pantai Klara.
-Kartu sesudah tambah: 11
+Statistik: 10 baris kategori, total 10
+Kartu sesudah tambah (Pantai Klara lewat formulir): 11
+API /item sesudah tambah: 11
+Detail Pantai Klara: Kategori Pantai, Kabupaten/Kota Pesawaran,
+  Harga Tiket 5000, Jam Buka 07:00 - 18:00
+Kartu sesudah hapus: 10
+API /item sesudah hapus: 10
 ```
 
-Cek via API: 11 item termasuk Pantai Klara. Item uji lalu dihapus
-(DELETE 204); GET /item kembali 10 item. Tangkapan layar ada di
+`npm test` (vitest, 1 test bawaan UTS): 1 passed. Tangkapan layar ada di
 `bagian4/web-awal.png` dan `bagian4/web-tambah.png`.
 
 Uji restart (soal 4.4):
@@ -255,21 +277,25 @@ Halaman /docs menampilkan "API Wisata Lampung" dengan 7 endpoint
 (GET /, GET /kategori, GET /item, POST /item, GET /item/{item_id},
 PUT /item/{item_id}, DELETE /item/{item_id}).
 
-PDF `bagian4/124140125_TUGAS3_PEMWEB.pdf` (151.418 byte, 3 halaman)
-berisi tautan repo, diagram tabel, tangkapan /docs, dan bukti restart;
-diverifikasi dengan pypdf (teks ketiga halaman terbaca) dan render halaman 2
-dengan pdftoppm (gambar /docs tampil).
+PDF `bagian4/124140125_TUGAS3_PEMWEB.pdf` (241.287 byte, 3 halaman)
+berisi tautan repo, diagram tabel, tangkapan /docs, bukti restart, dan
+tangkapan halaman web UTS asli; diverifikasi dengan pypdf (teks ketiga
+halaman terbaca) dan render halaman 3 dengan pdftoppm (dua tangkapan
+web tampil).
 
 ## Catatan
 
 - Klik "Execute" di /docs tidak dilakukan lewat browser; endpoint yang sama
   diuji lewat curl (semua respons di atas). Halaman /docs sendiri
   diverifikasi membalas HTTP 200.
-- Kode web UTS tidak disalin atau dijalankan: clone repo `uts-paw` gagal
-  melewati cek risiko eksekusi sistem, sehingga salinan kode dan perintah
-  di dalamnya tidak boleh diproses. Halaman web Bagian 4 ditulis baru
-  (fetch ke API, bukan localStorage) dan data item dibaca dari
-  `koleksi.json` sebagai teks biasa. Penyambungan kode UTS yang sebenarnya
-  perlu persetujuan eksplisit Nan.
+- Basis data sempat hilang: cluster PostgreSQL 16 di VM ini kosong saat
+  pekerjaan ini dimulai (9 Des 2026), jadi role `p12` dan ketiga basis
+  data dibuat ulang dari artefak repo (schema.sql + seed.sql + query.sql
+  untuk `krs_124140125`, migrasi Alembic untuk `p12_bagian3` dan
+  `wisata_124140125`, `seed_wisata.py` untuk wisata). Hasilnya sama dengan
+  bukti uji sebelumnya (KRS 9 baris, Afnan 9 SKS; wisata 10 kategori +
+  10 item). Tabel `matkul` Bagian 3 dibuat ulang lewat migrasi dalam
+  keadaan kosong (baris uji API sebelumnya tidak dipulihkan karena hanya
+  data uji).
 - Berkas `.env` (berisi `DATABASE_URL` dan kata sandi basis data lokal)
   tidak pernah di-commit; yang di-commit hanya `.env.example`.

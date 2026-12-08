@@ -36,7 +36,9 @@
 6. Bagian 3: dari folder `bagian3`, jalankan `alembic upgrade head`, lalu
    `uvicorn app.main:app --port 8000`.
 7. Bagian 4: dari folder `bagian4`, jalankan `alembic upgrade head`,
-   `python -m api.seed_wisata`, lalu `uvicorn api.main:app --port 8001`,
-   dan buka `web/index.html` lewat server statis di port 3001.
+   `python -m api.seed_wisata`, lalu `uvicorn api.main:app --port 8001`.
+   Halaman web memakai kode UTS asli di `web-uts/` (React + Vite):
+   dari folder `web-uts`, jalankan `npm install` lalu
+   `npm run dev -- --port 3001`, dan buka `http://localhost:3001/koleksi`.
 
 Bukti pengujian ada di `BUKTI-UJI.md`.
